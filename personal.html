@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elliot Miller - Personal</title>
     <link rel="stylesheet" href="dropdowns.css">
+    <link rel="stylesheet" href="replays.css">
+    <script defer src="hands.js"></script>
+    <script defer src="replays.js"></script>
     <style>
         body {
             font-family: 'Courier New', monospace;
@@ -40,7 +43,7 @@
         .nav-links a {
             color: black;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 min(1.4vw, 15px);
         }
 
         .nav-links a:hover {
@@ -71,87 +74,21 @@
             padding-bottom: 10px;
         }
 
-        .chess-ratings {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .rating-card {
-            border: 1px solid #ccc;
-            padding: 15px;
-            text-align: center;
-        }
-
-        .rating-type {
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .rating-value {
-            font-size: 1.5em;
-            margin-bottom: 5px;
-        }
-
-        .rating-date {
-            font-size: 0.9em;
-            color: #666;
-        }
-
-        .chess-profile-link {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .chess-profile-link a {
-            color: black;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .chess-profile-link a:hover {
-            text-decoration: underline;
-        }
-
-        .chess-embed-toggle {
-            background: none;
-            border: none;
-            padding: 0;
-            font: inherit;
-            color: black;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .chess-embed-toggle:hover {
-            text-decoration: underline;
-        }
-
         .interests {
             margin-top: 30px;
         }
 
-        .interests ul {
-            list-style-type: disc;
-            margin-left: 20px;
+        .interests ul,
+        .sites-collection ul {
+            padding-left: 1.5em;
+        }
+
+        .interests a.inline-link {
+            text-decoration: underline;
         }
 
         .interests li {
             margin-bottom: 8px;
-        }
-
-        .update-note:empty {
-            display: none;
-        }
-
-        .update-note {
-            font-size: 0.8em;
-            color: #666;
-            font-style: italic;
-            text-align: center;
-            margin-top: 15px;
         }
 
         .character-icon {
@@ -161,116 +98,9 @@
             height: 20px;
         }
 
-        .rating-increase {
-            color: #22c55e;
-        }
-
-        .rating-decrease {
-            color: #ef4444;
-        }
-
-        .chess-fun-stats {
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-top: 20px;
-        }
-
-        .chess-fun-title {
-            font-weight: bold;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-
-        .chess-fun-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-        }
-
-        .chess-fun-item {
-            border: 1px solid #eee;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .chess-fun-label {
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .chess-fun-value {
-            font-size: 1.05em;
-        }
-
-        .chess-game-dots {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-
-        .game-dot-link {
-            display: inline-flex;
-        }
-
-        .game-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            display: inline-block;
-            border: 1px solid #333;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .game-dot-link:hover .game-dot {
-            transform: translateY(-1px);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-        }
-
-        .game-win {
-            background: #22c55e;
-        }
-
-        .game-loss {
-            background: #ef4444;
-        }
-
-        .game-draw {
-            background: #9ca3af;
-        }
-
-        .chess-fun-sub {
-            font-size: 0.85em;
-            color: #666;
-            margin-top: 6px;
-        }
-
-        .chess-magnum {
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-top: 20px;
-        }
-
-        .chess-embed {
-            border: 1px solid #eee;
-            padding: 8px;
-        }
-
-        .chess-link-sep {
-            margin: 0 10px;
-            color: #666;
-        }
-
         .sites-collection {
             border: 1px solid #ccc;
             padding: 15px;
-        }
-
-        .sites-collection ul {
-            list-style-type: disc;
-            margin-left: 20px;
         }
 
         .sites-collection li {
@@ -291,57 +121,54 @@
             </div>
         </div>
 
-        <div class="section">
-            <div class="section-title">Chess.com Rating</div>
-            
-            <div class="chess-ratings">
-                <div class="rating-card">
-                    <div class="rating-type">Rapid Rating</div>
-                    <div class="rating-value" id="rapid-rating">Loading...</div>
-                    <div class="rating-date" id="rapid-date">Fetching from chess.com...</div>
-                </div>
+        <section class="replays" aria-label="Game replays">
+            <div class="replay-tabs" role="tablist" aria-label="Choose a replay">
+                <button type="button" role="tab" id="chess-tab" aria-selected="true" aria-controls="chess-panel">
+                    <span aria-hidden="true">♞</span> <span>my best <br>chess game</span>
+                </button>
+                <button type="button" role="tab" id="poker-tab" aria-selected="false" aria-controls="poker-panel" tabindex="-1">
+                    <span aria-hidden="true">♠</span> <span>my favorite <br>NLH hands</span>
+                </button>
             </div>
-
-            <div class="chess-fun-stats">
-                <div class="chess-fun-title">past <span id="rapid-days">30</span> days</div>
-                <div class="chess-fun-grid">
-                    <div class="chess-fun-item">
-                        <div class="chess-fun-label">Win ratio</div>
-                        <div class="chess-fun-value" id="rapid-win-ratio">Loading...</div>
+            <div role="tabpanel" id="chess-panel" aria-labelledby="chess-tab">
+                <iframe id="chess-embed" title="Replay of my best chess game on Chess.com"
+                        src="https://www.chess.com/emboard?id=14615259"></iframe>
+                <a href="https://www.chess.com/emboard?id=14615259" target="_blank" rel="noopener">replay on Chess.com ↗</a>
+            </div>
+            <div role="tabpanel" id="poker-panel" aria-labelledby="poker-tab" hidden>
+                <div class="hand-picker" role="group" aria-label="Choose a hand"></div>
+                <div class="poker-table" aria-label="Poker table" role="group">
+                    <div class="table-center">
+                        <div id="pot"></div>
+                        <div id="board" aria-label="Community cards" role="group"></div>
                     </div>
-                    <div class="chess-fun-item">
-                        <div class="chess-fun-label">Rating +/-</div>
-                        <div class="chess-fun-value" id="rapid-rating-change">Loading...</div>
-                    </div>
-                    <div class="chess-fun-item">
-                        <div class="chess-fun-label">Last 5 rapid games</div>
-                        <div class="chess-game-dots" id="rapid-game-dots">Loading...</div>
-                    </div>
+                    <div id="seats"></div>
                 </div>
-            </div>
-
-            <div class="chess-profile-link">
-                <button class="chess-embed-toggle" id="toggle-chess-embed" aria-expanded="false" aria-controls="chess-embed">View my best game</button>
-                <span class="chess-link-sep">|</span>
-                <a href="https://chess.com/member/bhfelliot" target="_blank">View full chess.com profile (leave website)</a>
-            </div>
-
-            <div class="update-note" id="update-status"></div>
-
-            <div class="chess-magnum" id="chess-embed" hidden>
-                <div class="chess-embed">
-                    <iframe id="14615259" allowtransparency="true" frameborder="0" style="width:100%;border:none;" src="https://www.chess.com/emboard?id=14615259"></iframe><script nonce="chesscom-diagram">window.addEventListener("message",e=>{e['data']&&"14615259"===e['data']['id']&&document.getElementById(`${e['data']['id']}`)&&(document.getElementById(`${e['data']['id']}`).style.height=`${e['data']['frameHeight']+37}px`)});</script>
+                <div class="hand-info">
+                    <strong id="street"></strong>
+                    <button type="button" id="decision" title="Jump to the key decision">key decision</button>
                 </div>
+                <div class="replay-controls" role="group" aria-label="Step through the hand">
+                    <button type="button" id="first" aria-label="Start of hand" title="Start of hand">|‹</button>
+                    <button type="button" id="back" aria-label="Previous step" title="Previous step (left arrow)">← back</button>
+                    <div class="timeline">
+                        <input type="range" id="step" min="0" aria-label="Hand progress">
+                        <output for="step" id="step-count"></output>
+                    </div>
+                    <button type="button" id="next" aria-label="Next step" title="Next step (right arrow)">next →</button>
+                    <button type="button" id="last" aria-label="Hand result" title="Hand result">›|</button>
+                </div>
+                <dl id="hand-history" aria-label="Hand history" aria-live="polite"></dl>
             </div>
-        </div>
+        </section>
 
         <div class="section">
             <div class="section-title">Interests & Hobbies</div>
             <div class="interests">
                 <ul>
                     <li>Super Smash Bros. Melee - <img src="assets/jigglypuff-icon.png" alt="Jigglypuff" class="character-icon" id="jigglypuff-icon" style="cursor: pointer;"><img src="assets/falco-icon.png" alt="Falco" class="character-icon" id="falco-icon" style="cursor: pointer;"></li>
-                    <li>Poker - My favorites are six-handed and heads-up no-limit hold'em</li>
-                    <li>Chess - I play The Queen's Gambit and the Caro-Kann</li>
+                    <li>Poker - My favorites are six-handed and heads-up no-limit hold'em. I also built a <a class="inline-link" href="projects.html#poker-solver">poker solver</a>.</li>
+                    <li>Chess - I play the Queen's Gambit and the Caro-Kann. <a class="inline-link" href="https://chess.com/member/bhfelliot" target="_blank" rel="noopener">My Chess.com profile</a></li>
                     <li>Tea - Love black tea, especially Earl Grey. I get most of my tea from <a href="https://teahaus.com/" target="_blank">Teahaus</a></li>
                     <li>Reading - Favorite books: <a href="https://www.goodreads.com/book/show/1617.Night" target="_blank">Night</a> (my favorite, won the author a Nobel Peace Prize), <a href="https://www.goodreads.com/book/show/5129.Brave_New_World" target="_blank">Brave New World</a>, <a href="https://www.goodreads.com/book/show/194746.No_Longer_Human" target="_blank">No Longer Human</a>, <a href="https://www.goodreads.com/book/show/929782.Martin_Eden" target="_blank">Martin Eden</a>, <a href="https://www.goodreads.com/book/show/11297.Norwegian_Wood" target="_blank">Norwegian Wood</a>, <a href="https://www.goodreads.com/book/show/2638701-violence" target="_blank">Violence</a>, <a href="https://www.goodreads.com/book/show/10046142-dancing-in-the-Glory-of-monsters" target="_blank">Dancing in the glory of Monsters: The Collapse of the Congo and the Great War of Africa</a></li>
                     <li>Chinese - 我们说中文吧!</li>
@@ -363,268 +190,6 @@
     </div>
 
     <script>
-        // Chess.com API scraper for rapid rating
-        async function fetchChessRating() {
-            const username = 'bhfelliot';
-            const rapidRatingElement = document.getElementById('rapid-rating');
-            const rapidDateElement = document.getElementById('rapid-date');
-            const statusElement = document.getElementById('update-status');
-            
-            try {
-                // Fetch player stats from chess.com API
-                const response = await fetch(`https://api.chess.com/pub/player/${username}/stats`);
-                
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                
-                const data = await response.json();
-                
-                // Extract rapid rating data
-                if (data.chess_rapid && data.chess_rapid.last) {
-                    const rapidRating = data.chess_rapid.last.rating;
-                    const lastGameDate = new Date(data.chess_rapid.last.date * 1000);
-                    const formattedDate = lastGameDate.toLocaleDateString('en-US', { 
-                        month: 'short', 
-                        day: 'numeric',
-                        year: 'numeric'
-                    });
-                    
-                    // Update the display
-                    rapidRatingElement.textContent = rapidRating;
-                    rapidDateElement.textContent = `Last game: ${formattedDate}`;
-                } else {
-                    throw new Error('No rapid rating data found');
-                }
-                
-            } catch (error) {
-                console.error('Error fetching chess rating:', error);
-                rapidRatingElement.textContent = 'Error';
-                rapidDateElement.textContent = 'Could not fetch rating';
-                statusElement.textContent = 'API error - click profile link for current rating';
-                
-                // Fallback: try to show a cached or default rating
-                setTimeout(() => {
-                    const cachedRating = 1277;
-                    
-                    rapidRatingElement.textContent = cachedRating;
-                    rapidDateElement.textContent = 'Cached rating';
-                    
-                    statusElement.textContent = 'Showing cached rating - API unavailable';
-                }, 2000);
-            }
-        }
-
-        async function fetchRapidGameStats() {
-            const username = 'bhfelliot';
-            const DAYS = 30;
-            const winRatioElement = document.getElementById('rapid-win-ratio');
-            const ratingChangeElement = document.getElementById('rapid-rating-change');
-            const dotsElement = document.getElementById('rapid-game-dots');
-            const statusElement = document.getElementById('update-status');
-
-            const daysTitle = document.getElementById('rapid-days');
-            const daysWin = document.getElementById('rapid-days-1');
-            const daysRating = document.getElementById('rapid-days-2');
-
-            if (daysTitle) {
-                daysTitle.textContent = DAYS;
-            }
-            if (daysWin) {
-                daysWin.textContent = DAYS;
-            }
-            if (daysRating) {
-                daysRating.textContent = DAYS;
-            }
-
-            const drawResults = new Set([
-                'stalemate',
-                'agreed',
-                'repetition',
-                'insufficient',
-                'timevsinsufficient',
-                '50move'
-            ]);
-
-            const cutoff = Math.floor(Date.now() / 1000) - DAYS * 24 * 60 * 60;
-
-            try {
-                const archivesResponse = await fetch(`https://api.chess.com/pub/player/${username}/games/archives`);
-                if (!archivesResponse.ok) {
-                    throw new Error(`Archives HTTP error! status: ${archivesResponse.status}`);
-                }
-
-                const archivesData = await archivesResponse.json();
-                const archives = archivesData.archives || [];
-                if (!archives.length) {
-                    throw new Error('No archives found');
-                }
-
-                const recentGames = [];
-
-                for (let i = archives.length - 1; i >= 0; i--) {
-                    const archiveUrl = archives[i];
-                    const parts = archiveUrl.split('/');
-                    const month = parseInt(parts[parts.length - 1], 10);
-                    const year = parseInt(parts[parts.length - 2], 10);
-
-                    if (!Number.isNaN(year) && !Number.isNaN(month)) {
-                        const endOfMonth = new Date(year, month, 0, 23, 59, 59);
-                        if (endOfMonth.getTime() / 1000 < cutoff) {
-                            break;
-                        }
-                    }
-
-                    const gamesResponse = await fetch(archiveUrl);
-                    if (!gamesResponse.ok) {
-                        throw new Error(`Games HTTP error! status: ${gamesResponse.status}`);
-                    }
-
-                    const gamesData = await gamesResponse.json();
-                    const games = gamesData.games || [];
-
-                    for (const game of games) {
-                        if (game.time_class !== 'rapid') {
-                            continue;
-                        }
-                        if (game.end_time < cutoff) {
-                            continue;
-                        }
-                        const whiteUser = game.white?.username?.toLowerCase();
-                        const blackUser = game.black?.username?.toLowerCase();
-                        if (whiteUser !== username && blackUser !== username) {
-                            continue;
-                        }
-                        recentGames.push(game);
-                    }
-                }
-
-                recentGames.sort((a, b) => a.end_time - b.end_time);
-
-                const totalGames = recentGames.length;
-                let wins = 0;
-                let losses = 0;
-                let draws = 0;
-
-                function getPlayerSide(game) {
-                    const whiteUser = game.white?.username?.toLowerCase();
-                    if (whiteUser === username) {
-                        return 'white';
-                    }
-                    return 'black';
-                }
-
-                function getResultType(result) {
-                    if (result === 'win') {
-                        return 'win';
-                    }
-                    if (drawResults.has(result)) {
-                        return 'draw';
-                    }
-                    return 'loss';
-                }
-
-                for (const game of recentGames) {
-                    const side = getPlayerSide(game);
-                    const result = game[side]?.result;
-                    const resultType = getResultType(result);
-                    if (resultType === 'win') {
-                        wins += 1;
-                    } else if (resultType === 'draw') {
-                        draws += 1;
-                    } else {
-                        losses += 1;
-                    }
-                }
-
-                if (totalGames > 0) {
-                    const winRatio = Math.round((wins / totalGames) * 100);
-                    winRatioElement.textContent = `${winRatio}% (${wins}W-${losses}L-${draws}D)`;
-                } else {
-                    winRatioElement.textContent = 'No rapid games';
-                }
-
-                if (totalGames > 0) {
-                    const firstGame = recentGames[0];
-                    const lastGame = recentGames[totalGames - 1];
-                    const firstSide = getPlayerSide(firstGame);
-                    const lastSide = getPlayerSide(lastGame);
-                    const firstRating = firstGame[firstSide]?.rating ?? 0;
-                    const lastRating = lastGame[lastSide]?.rating ?? 0;
-                    const ratingChange = lastRating - firstRating;
-                    const ratingText = ratingChange > 0 ? `+${ratingChange}` : `${ratingChange}`;
-                    ratingChangeElement.textContent = ratingText;
-                    ratingChangeElement.className = 'chess-fun-value';
-                    if (ratingChange > 0) {
-                        ratingChangeElement.classList.add('rating-increase');
-                    } else if (ratingChange < 0) {
-                        ratingChangeElement.classList.add('rating-decrease');
-                    }
-                } else {
-                    ratingChangeElement.textContent = 'N/A';
-                    ratingChangeElement.className = 'chess-fun-value';
-                }
-
-                dotsElement.innerHTML = '';
-                if (totalGames > 0) {
-                    const lastFive = recentGames.slice(-5);
-                    for (const game of lastFive) {
-                        const side = getPlayerSide(game);
-                        const result = game[side]?.result;
-                        const resultType = getResultType(result);
-                        const opponent = side === 'white' ? game.black?.username : game.white?.username;
-                        const endDate = new Date(game.end_time * 1000).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric'
-                        });
-
-                        const dot = document.createElement('span');
-                        dot.className = `game-dot game-${resultType}`;
-
-                        const link = document.createElement('a');
-                        link.className = 'game-dot-link';
-                        link.href = game.url || '#';
-                        link.target = '_blank';
-                        link.rel = 'noopener';
-                        link.title = `${resultType.toUpperCase()} vs ${opponent || 'opponent'} on ${endDate}`;
-                        link.appendChild(dot);
-                        dotsElement.appendChild(link);
-                    }
-                } else {
-                    dotsElement.textContent = 'No rapid games yet';
-                }
-
-            } catch (error) {
-                console.error('Error fetching rapid game stats:', error);
-                winRatioElement.textContent = 'Unavailable';
-                ratingChangeElement.textContent = 'Unavailable';
-                ratingChangeElement.className = 'chess-fun-value';
-                dotsElement.textContent = 'API error';
-                statusElement.textContent = 'API error - click profile link for current rating';
-            }
-        }
-
-        // Fetch rating when page loads
-        window.addEventListener('load', function() {
-            fetchChessRating();
-            fetchRapidGameStats();
-        });
-
-        const gameToggle = document.getElementById('toggle-chess-embed');
-        const gameEmbed = document.getElementById('chess-embed');
-        gameToggle.addEventListener('click', function() {
-            gameEmbed.hidden = !gameEmbed.hidden;
-            gameToggle.setAttribute('aria-expanded', String(!gameEmbed.hidden));
-        });
-
-        // Optional: Refresh rating every 5 minutes
-        setInterval(function() {
-            document.getElementById('update-status').textContent = '';
-            fetchChessRating();
-            fetchRapidGameStats();
-        }, 5 * 60 * 1000);
-
         // Reusable function for character sound effects
         function addCharacterSound(iconId, audioSrc, volume = 0.035) {
             const icon = document.getElementById(iconId);

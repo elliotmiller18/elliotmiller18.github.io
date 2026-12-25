@@ -40,7 +40,7 @@
         .nav-links a {
             color: black;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 min(1.4vw, 15px);
         }
 
         .nav-links a:hover {
@@ -48,6 +48,7 @@
         }
 
         .project {
+            scroll-margin-top: 12rem;
             margin-bottom: 30px;
             border-bottom: 1px solid #ccc;
             padding-bottom: 20px;
@@ -58,8 +59,12 @@
         }
 
         .project-title {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            column-gap: 20px;
             font-weight: bold;
-            font-size: 1.2em;
+            font-size: clamp(1em, 5vw, 1.2em);
             margin-bottom: 10px;
         }
 
@@ -72,17 +77,16 @@
             text-decoration: underline;
         }
 
-        .project-description {
-            margin-left: 20px;
-        }
-
         .project-description ul {
-            list-style-type: disc;
-            margin-left: 20px;
+            padding-left: 1.5em;
         }
 
         .project-description li {
             margin-bottom: 8px;
+        }
+
+        .project-description strong {
+            white-space: nowrap;
         }
 
         .status {
@@ -93,7 +97,6 @@
 
         .github-link {
             font-size: 0.8em;
-            margin-left: 10px;
             color: #0066cc !important;
             text-decoration: underline !important;
         }
@@ -116,15 +119,27 @@
             </div>
         </div>
 
-        <div class="project">
+        <div class="project" id="poker-solver">
             <div class="project-title">
-                GameBoy Emulator (C++23) <a href="https://github.com/elliotmiller18/gb-emulator" target="_blank" class="github-link">github</a>
+                Poker Solver (C++17, Swift) <a href="https://github.com/elliotmiller18/sui" target="_blank" class="github-link">github</a>
             </div>
             <div class="project-description">
                 <ul>
-                    <li>Simulated all GameBoy-specific hardware components/systems, including internal clock circuits, interrupts, and proprietary graphics chip</li>
-                    <li>Wrote a LR35902 Sharp CPU simulator/machine-code interpreter capable of running GameBoy ROMs, emulating hardware bugs involving finicky instruction timing and interrupt handling</li>
-                    <li>Achieved consistent a 300 frames per second using a custom SDL-integrating renderer on an M1 Macbook with integrated graphics</li>
+                    <li>Forked TexasSolver's engine adding various optimizations</li>
+                    <li>Across multiple four-thread benchmarks, Sui solved flops <strong>9-15x as fast</strong> as stock TexasSolver while using <strong>71-75% less peak RAM</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-title">
+                Game Boy Emulator (C++23) <a href="https://github.com/elliotmiller18/gb-emulator" target="_blank" class="github-link">github</a>
+            </div>
+            <div class="project-description">
+                <ul>
+                    <li>Emulated Game Boy hardware, including clock circuits, interrupts and the graphics chip</li>
+                    <li>Wrote a Sharp LR35902 CPU interpreter that runs Game Boy ROMs and reproduces hardware bugs tied to instruction timing and interrupt handling</li>
+                    <li>Sustained 300 frames per second on an M1 MacBook with a custom SDL renderer</li>
                 </ul>
             </div>
         </div>

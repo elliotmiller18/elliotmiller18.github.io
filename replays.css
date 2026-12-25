@@ -1,0 +1,405 @@
+.replays {
+    --ink: #171b19;
+    --paper: #f4f5f2;
+    --felt: #195c47;
+    margin-bottom: 54px;
+    color: var(--ink);
+    line-height: 1.35;
+}
+
+.replays *, .replays *::before, .replays *::after {
+    box-sizing: border-box;
+}
+
+.replays button {
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--ink);
+}
+
+.replays :focus-visible {
+    outline: 3px solid #266db6;
+    outline-offset: 2px;
+}
+
+.replay-tabs {
+    display: flex;
+    gap: 4px;
+}
+
+.replay-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #e8ebe7;
+    padding: 9px 18px;
+    border-radius: 7px 7px 0 0;
+    margin-bottom: -1px;
+    font-weight: bold;
+}
+
+.replay-tabs [aria-hidden] {
+    font: 23px/1 Georgia, serif;
+}
+
+.replay-tabs br { display: none; }
+
+.replay-tabs button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.replay-tabs [aria-selected="true"] {
+    position: relative;
+    background: white;
+    border-bottom-color: white;
+    box-shadow: inset 0 3px var(--ink);
+}
+
+.replays [role="tabpanel"] {
+    border: 1px solid var(--ink);
+    padding: 14px;
+    container-type: inline-size;
+}
+
+/* Reserve the space Chess.com reports for this game before the iframe loads.
+   The moves sit beside the board at 600px and below it on narrower panels. */
+#chess-embed {
+    display: block;
+    width: 100%;
+    height: 480px;
+    border: 0;
+}
+
+@container (width < 600px) {
+    #chess-embed { height: 627px; }
+}
+
+@container (width < 360px) {
+    #chess-embed { height: min(571px, calc(100cqw + 267px)); }
+}
+
+#chess-panel a {
+    display: block;
+    width: fit-content;
+    margin: 10px 0 0 auto;
+    font-size: 0.85rem;
+    color: inherit;
+}
+
+.hand-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.hand-picker button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    height: 40px;
+    gap: 5px;
+    border-color: #b2b9b4;
+    border-radius: 3px;
+}
+
+.hand-picker button:hover, .hand-picker button[aria-pressed="true"] {
+    border-color: var(--felt);
+    background: #e7f2ec;
+}
+
+.hand-picker button[aria-pressed="true"] {
+    box-shadow: inset 0 -3px var(--felt);
+}
+
+.playing-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #151a1b;
+    font: bold 17px/1 'Courier New', monospace;
+}
+
+.playing-card.h, .playing-card.d {
+    color: #be2433;
+}
+
+.playing-card span {
+    font: 1.05em/1 Georgia, serif;
+}
+
+.poker-table {
+    --card: clamp(35px, 7.2cqw, 51px);
+    --pocket: clamp(26px, 5.3cqw, 35px);
+    position: relative;
+    height: clamp(300px, 59cqw, 370px);
+    isolation: isolate;
+    margin: 14px 0;
+}
+
+.poker-table::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 11% 3%;
+    border: 2px solid #142c24;
+    border-radius: 26% / 50%;
+    background: radial-gradient(ellipse, #28765d, var(--felt) 76%);
+    box-shadow: inset 0 0 0 5px #254236, inset 0 0 0 6px #8aab98;
+}
+
+.table-center, .seat {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.table-center {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    gap: 8px;
+}
+
+#pot {
+    color: white;
+    font-weight: bold;
+    font-size: clamp(14px, 3cqw, 17px);
+    white-space: nowrap;
+}
+
+#board, .pocket {
+    display: flex;
+    gap: 4px;
+}
+
+.poker-table .playing-card, .card-back {
+    flex-direction: column;
+    width: var(--card);
+    aspect-ratio: 5 / 7;
+    border-radius: 5px;
+    background: white;
+    font-size: calc(var(--card) * .55);
+    box-shadow: 0 1px 3px #0005;
+}
+
+.poker-table .empty {
+    background: #103d302e;
+    box-shadow: none;
+    border: 1px dashed #ffffff70;
+}
+
+.seat {
+    top: 0;
+    width: clamp(80px, 23cqw, 116px);
+    font-size: clamp(12px, 2.4cqw, 14px);
+}
+
+.sw, .south, .se {
+    top: auto;
+    bottom: 0;
+}
+
+.nw, .sw { left: 19%; }
+.ne, .se { left: 81%; }
+
+.pocket {
+    --card: var(--pocket);
+    height: calc(var(--pocket) * 1.4);
+    gap: 2px;
+    align-items: flex-end;
+}
+
+.pocket .playing-card, .card-back {
+    border: 1px solid var(--ink);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+.card-back {
+    height: 74%;
+    width: calc(var(--pocket) * .8);
+    background: repeating-linear-gradient(45deg, #304c70 0 2px, #547297 2px 4px);
+    box-shadow: inset 0 0 0 2px white;
+}
+
+.stack {
+    display: grid;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    width: 100%;
+    padding: 3px 0;
+}
+
+.hero .stack {
+    background: #ffedb8;
+}
+
+.active .stack {
+    box-shadow: 0 0 0 2px #eab534;
+}
+
+.folded .stack {
+    color: #53665f;
+    background: #e2eae5;
+    border-color: #687e73;
+}
+
+.bet {
+    position: absolute;
+    top: calc(100% + 5px);
+    font-size: .92em;
+    color: white;
+    background: #123d31;
+    padding: 2px 7px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.sw .bet, .south .bet, .se .bet {
+    top: auto;
+    bottom: calc(100% + 5px);
+}
+
+.hand-info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #ccc;
+}
+
+#hand-history {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    border-top: 1px solid #ccc;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+#hand-history dt {
+    font-weight: bold;
+}
+
+#hand-history dd {
+    margin: 0;
+}
+
+#hand-history .playing-card {
+    font-size: 1em;
+}
+
+#hand-history dd:last-child, #hand-history dt:last-of-type {
+    color: var(--felt);
+}
+
+#decision {
+    flex: none;
+    padding: 3px 0;
+    border: none;
+    color: var(--felt);
+    font-size: .85rem;
+    text-decoration: underline;
+}
+
+#decision:disabled {
+    cursor: default;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.replay-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.replay-controls button {
+    height: 40px;
+    padding: 0 11px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.replay-controls button:hover:not(:disabled) {
+    background: #e4eee8;
+}
+
+#next:not(:disabled) {
+    color: white;
+    background: var(--ink);
+}
+
+#next:hover:not(:disabled) {
+    background: var(--felt);
+}
+
+.replay-controls button:disabled {
+    cursor: default;
+    color: #858985;
+    border-color: #bfc4c1;
+}
+
+.timeline {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    margin: 0 8px;
+    font-size: .8rem;
+}
+
+#step {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    accent-color: var(--felt);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .replay-tabs button {
+        flex: 1;
+        font-size: .9rem;
+        gap: 4px;
+        padding: 8px 4px;
+        text-wrap: balance;
+    }
+
+    .replay-tabs [aria-hidden] { font-size: 19px; }
+    .replays [role="tabpanel"] { padding: 9px; }
+}
+
+@media (max-width: 440px) {
+    .replay-tabs br { display: initial; }
+}
+
+@container (max-width: 610px) {
+    .hand-picker { grid-template-columns: repeat(3, 1fr); }
+    .poker-table::before { inset: 11% 0; }
+    .nw, .sw { left: 17%; }
+    .ne, .se { left: 83%; }
+    #hand-history { font-size: .8rem; gap: 6px 10px; }
+    .replay-controls { gap: 4px; font-size: .85rem; }
+    .replay-controls button { padding: 0 6px; }
+    .timeline { margin: 0 2px; font-size: .72rem; }
+}
+
+@container (max-width: 315px) {
+    #pot { font-size: 13px; }
+    .hand-picker .playing-card { font-size: 14px; }
+    .replay-controls button { padding: 0 4px; }
+}
