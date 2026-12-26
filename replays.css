@@ -278,6 +278,31 @@
     border-top: 1px solid #ccc;
 }
 
+#hand-thoughts {
+    margin-top: 14px;
+    padding: 0 12px;
+    background: var(--paper);
+    border-left: 3px solid var(--felt);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+#hand-thoughts summary {
+    padding: 10px 0;
+    color: var(--felt);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#hand-thoughts summary:hover {
+    text-decoration: underline;
+}
+
+#hand-thoughts p {
+    margin: 0;
+    padding-bottom: 12px;
+}
+
 #hand-history {
     display: grid;
     grid-template-columns: auto 1fr;

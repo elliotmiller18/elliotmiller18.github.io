@@ -36,6 +36,7 @@ for (const tab of tabs) {
 
 const panel = document.getElementById('poker-panel');
 const picker = panel.querySelector('.hand-picker');
+const thoughts = panel.querySelector('#hand-thoughts');
 const slider = panel.querySelector('#step');
 const suits = { s: '♠', c: '♣', h: '♥', d: '♦' };
 const suitNames = { s: 'spades', c: 'clubs', h: 'hearts', d: 'diamonds' };
@@ -180,6 +181,16 @@ function render(step) {
 }
 
 function chooseHand(index) {
+    if (index !== currentHand) {
+        const hand = nlhHands[index];
+        thoughts.open = false;
+        thoughts.querySelector('summary span').innerHTML = hand.cards.map(cardHTML).join(' ');
+        thoughts.querySelector('div').replaceChildren(...hand.thoughts.map(text => {
+            const paragraph = document.createElement('p');
+            paragraph.textContent = text;
+            return paragraph;
+        }));
+    }
     currentHand = index;
     [...picker.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     render(timelines[index].indexOf(nlhHands[index].decision));
