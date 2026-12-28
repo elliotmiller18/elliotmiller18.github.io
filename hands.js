@@ -24,7 +24,7 @@ const nlhHands = [
         hero: "BB",
         cards: ["Ad", "Th"],
         thoughts: [
-            "This river is just about the best one in the deck for my range, and I think we can discount a lot of the villain’s 9x aside from 99, even though a loose NL10 player will often 98o and 89o as a pure open. I’d expect 98 to go larger on the turn most of the time. We block A9, and I’d expect 96 to either check this flop or go 2/3+.",
+            "This river is just about the best one in the deck for my range, and I think we can discount a lot of the villain’s 9x aside from 99, even though a loose NL10 player will often treat 98 as a pure open. I’d expect 98 to go larger on the turn most of the time. We block A9, I’d expect K9 Q9, and 96 to either check this flop or go 2/3+.",
             "We also block T9 and A4, and on the turn I have way more 97 in the BB than they do UTG. Although our opponent can still have some 9x and 4x here, I think we have a massive nut advantage and are good to bluff."
         ],
         stacks: {"BTN": 38, "SB": 39, "BB": 140.4, "UTG": 100, "HJ": 22.6, "CO": 37.7},
