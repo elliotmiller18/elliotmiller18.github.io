@@ -5,7 +5,7 @@ const chess = document.getElementById('chess-embed');
 window.addEventListener('message', ({ origin, source, data }) => {
     if (origin !== 'https://www.chess.com' || source !== chess.contentWindow || String(data?.id) !== '14615259') return;
     const height = Number(data.frameHeight);
-    if (!Number.isFinite(height) || height <= 0 || chess.parentElement.hidden) return;
+    if (!Number.isFinite(height) || height <= 0) return;
     // Keep the responsive CSS in control unless the live embed needs a different height.
     chess.style.removeProperty('height');
     if (chess.offsetHeight !== height + 37) chess.style.height = (height + 37) + 'px';
@@ -16,7 +16,7 @@ function selectTab(selected) {
         const active = tab === selected;
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+        document.getElementById(tab.getAttribute('aria-controls')).inert = !active;
     }
 }
 
@@ -38,6 +38,8 @@ const panel = document.getElementById('poker-panel');
 const picker = panel.querySelector('.hand-picker');
 const thoughts = panel.querySelector('#hand-thoughts');
 const slider = panel.querySelector('#step');
+const back = panel.querySelector('#back');
+const next = panel.querySelector('#next');
 const suits = { s: '♠', c: '♣', h: '♥', d: '♦' };
 const suitNames = { s: 'spades', c: 'clubs', h: 'hearts', d: 'diamonds' };
 const cardName = ([rank, suit]) => (rank === 'T' ? '10' : rank) + ' of ' + suitNames[suit];
@@ -115,6 +117,7 @@ function snapshot(hand, step) {
 
 // Clockwise from the bottom center, with Hero always nearest the viewer.
 const places = {
+    2: ['south', 'north'],
     3: ['south', 'nw', 'ne'],
     4: ['south', 'nw', 'north', 'ne'],
     5: ['south', 'sw', 'nw', 'ne', 'se'],
@@ -152,6 +155,12 @@ const timelines = nlhHands.map(hand => {
 let currentHand;
 let currentStep;
 
+function setStepButton(button, text, label, arrow) {
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    button.title = label + ' (' + arrow + ' arrow)';
+}
+
 function render(step) {
     const hand = nlhHands[currentHand];
     const timeline = timelines[currentHand];
@@ -175,8 +184,11 @@ function render(step) {
     slider.max = last;
     slider.value = currentStep;
     slider.setAttribute('aria-valuetext', `Step ${currentStep} of ${last}, ${state.street}`);
-    panel.querySelector('#first').disabled = panel.querySelector('#back').disabled = currentStep === 0;
-    panel.querySelector('#last').disabled = panel.querySelector('#next').disabled = state.done;
+    const atStart = currentStep === 0;
+    panel.querySelector('#first').disabled = atStart;
+    panel.querySelector('#last').disabled = state.done;
+    setStepButton(back, atStart ? '← prev hand' : '← back', atStart ? 'Previous hand' : 'Previous step', 'left');
+    setStepButton(next, state.done ? 'next hand →' : 'next →', state.done ? 'Next hand' : 'Next step', 'right');
     panel.querySelector('#decision').disabled = timeline[currentStep] === hand.decision;
 }
 
@@ -184,8 +196,9 @@ function chooseHand(index) {
     if (index !== currentHand) {
         const hand = nlhHands[index];
         thoughts.open = false;
+        thoughts.hidden = !hand.thoughts?.length;
         thoughts.querySelector('summary span').innerHTML = hand.cards.map(cardHTML).join(' ');
-        thoughts.querySelector('div').replaceChildren(...hand.thoughts.map(text => {
+        thoughts.querySelector('div').replaceChildren(...(hand.thoughts ?? []).map(text => {
             const paragraph = document.createElement('p');
             paragraph.textContent = text;
             return paragraph;
@@ -205,9 +218,18 @@ nlhHands.forEach((hand, index) => {
     picker.appendChild(button);
 });
 
+function moveStep(direction) {
+    const step = currentStep + direction;
+    if (step < 0 || step >= timelines[currentHand].length) {
+        chooseHand((currentHand + direction + nlhHands.length) % nlhHands.length);
+    } else {
+        render(step);
+    }
+}
+
 panel.querySelector('#first').onclick = () => render(0);
-panel.querySelector('#back').onclick = () => render(currentStep - 1);
-panel.querySelector('#next').onclick = () => render(currentStep + 1);
+back.onclick = () => moveStep(-1);
+next.onclick = () => moveStep(1);
 panel.querySelector('#last').onclick = () => render(Number(slider.max));
 panel.querySelector('#decision').onclick = () => chooseHand(currentHand);
 slider.oninput = () => render(slider.valueAsNumber);
@@ -215,6 +237,6 @@ panel.addEventListener('keydown', event => {
     if (event.target === slider || event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    render(currentStep + (event.key === 'ArrowLeft' ? -1 : 1));
+    moveStep(event.key === 'ArrowLeft' ? -1 : 1);
 });
 chooseHand(0);

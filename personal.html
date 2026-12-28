@@ -123,19 +123,14 @@
 
         <section class="replays" aria-label="Game replays">
             <div class="replay-tabs" role="tablist" aria-label="Choose a replay">
-                <button type="button" role="tab" id="chess-tab" aria-selected="true" aria-controls="chess-panel">
-                    <span aria-hidden="true">♞</span> <span>my best <br>chess game</span>
-                </button>
-                <button type="button" role="tab" id="poker-tab" aria-selected="false" aria-controls="poker-panel" tabindex="-1">
+                <button type="button" role="tab" id="poker-tab" aria-selected="true" aria-controls="poker-panel">
                     <span aria-hidden="true">♠</span> <span>my favorite <br>NLH hands</span>
                 </button>
+                <button type="button" role="tab" id="chess-tab" aria-selected="false" aria-controls="chess-panel" tabindex="-1">
+                    <span aria-hidden="true">♞</span> <span>my best <br>chess game</span>
+                </button>
             </div>
-            <div role="tabpanel" id="chess-panel" aria-labelledby="chess-tab">
-                <iframe id="chess-embed" title="Replay of my best chess game on Chess.com"
-                        src="https://www.chess.com/emboard?id=14615259"></iframe>
-                <a href="https://www.chess.com/emboard?id=14615259" target="_blank" rel="noopener">replay on Chess.com ↗</a>
-            </div>
-            <div role="tabpanel" id="poker-panel" aria-labelledby="poker-tab" hidden>
+            <div role="tabpanel" id="poker-panel" aria-labelledby="poker-tab">
                 <div class="hand-picker" role="group" aria-label="Choose a hand"></div>
                 <div class="poker-table" aria-label="Poker table" role="group">
                     <div class="table-center">
@@ -163,6 +158,11 @@
                     <div></div>
                 </details>
                 <dl id="hand-history" aria-label="Hand history" aria-live="polite"></dl>
+            </div>
+            <div role="tabpanel" id="chess-panel" aria-labelledby="chess-tab" inert>
+                <iframe id="chess-embed" title="Replay of my best chess game on Chess.com"
+                        loading="eager" src="https://www.chess.com/emboard?id=14615259"></iframe>
+                <a href="https://www.chess.com/emboard?id=14615259" target="_blank" rel="noopener">replay on Chess.com ↗</a>
             </div>
         </section>
 

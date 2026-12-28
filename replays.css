@@ -2,6 +2,7 @@
     --ink: #171b19;
     --paper: #f4f5f2;
     --felt: #195c47;
+    position: relative;
     margin-bottom: 54px;
     color: var(--ink);
     line-height: 1.35;
@@ -65,6 +66,17 @@
     container-type: inline-size;
 }
 
+#poker-panel[inert] {
+    display: none;
+}
+
+/* Let Chess.com lay out the board at full width while poker is active. */
+#chess-panel[inert] {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+}
+
 /* Reserve the space Chess.com reports for this game before the iframe loads.
    The moves sit beside the board at 600px and below it on narrower panels. */
 #chess-embed {
@@ -91,13 +103,14 @@
 }
 
 .hand-picker {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 12px;
 }
 
 .hand-picker button {
+    flex: 1 1 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -362,6 +375,11 @@
     background: #e4eee8;
 }
 
+/* Keep the slider stationary when the step labels change at either end. */
+#back, #next {
+    width: 14ch;
+}
+
 #next:not(:disabled) {
     color: white;
     background: var(--ink);
@@ -413,7 +431,7 @@
 }
 
 @container (max-width: 610px) {
-    .hand-picker { grid-template-columns: repeat(3, 1fr); }
+    .hand-picker button { flex-basis: 22%; }
     .poker-table::before { inset: 11% 0; }
     .nw, .sw { left: 17%; }
     .ne, .se { left: 83%; }
@@ -421,6 +439,13 @@
     .replay-controls { gap: 4px; font-size: .85rem; }
     .replay-controls button { padding: 0 6px; }
     .timeline { margin: 0 2px; font-size: .72rem; }
+}
+
+@container (max-width: 410px) {
+    #back, #next {
+        width: 8.5ch;
+        text-wrap: balance;
+    }
 }
 
 @container (max-width: 315px) {

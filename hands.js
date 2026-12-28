@@ -45,7 +45,8 @@ const nlhHands = [
         hero: "SB",
         cards: ["Ah", "Ks"],
         thoughts: [
-            "This is simply a spot where the villain isn’t telling a story that makes sense. Once we both check to them on the flop, I’d expect them to donk with hands like T9s and KT, and the occasional Qx or even QJ if they're super aggressive. Thankfully, checking back the queen on the turn discounts some of their Qx, and when the river is a 3 and they bet 1/2 pot, they're only repping a missed draw.",
+            "This is simply a spot where the villain isn’t telling a story that makes sense. Once we both check to them on the flop, I’d expect them to donk with hands like T9s and KT, or Qx as well as the occasional QJ.",
+            "Checking back the queen on the turn discounts some of their Qx, and when the river is a 3 and they bet 1/2 pot, they're only repping a missed draw.",
             "They are almost never stabbing the flop with Jx on the flop, and if you’re trapping the turn with Qx, I’d expect you to go much larger on the river to induce a bluffcatch. Even if this player is exceptionally passive, we only need to be right about 26% of the time after rake."
         ],
         stacks: {"BTN": 124.2, "SB": 99, "BB": 48.1, "HJ": 101.7, "CO": 73.9},
@@ -121,6 +122,26 @@ const nlhHands = [
             "flop", ["BB", "bets", 1], ["BTN", "calls", 1],
             "turn", ["BB", "checks"], ["BTN", "checks"],
             "river", ["BB", "bets", 110.5], ["BTN", "calls", 35],
+        ]
+    },
+    {
+        hero: "BB",
+        cards: ["5d", "Qs"],
+        thoughts: [
+            "I could tell this was a thinking player very capable of finding bluffs, but I had noticed they were bluffing way too many rivers. This is actually a great exploit, but it can become a massive leak if your opponent picks up on it.",
+            "In this case, I'd estimate that about 30% of the villain's half pot river bets were river bluffs, which interestingly means that this is one of the few spots in poker where you can probably range call your opponent and be very profitable, so Q high is a natural call."
+        ],
+
+        stacks: {"SB": 169, "BB": 140.5},
+        board: ["9h", "Ts", "9c", "4h", "7d"],
+        showdown: {"SB": ["6c", "2s"]},
+        payout: 7.5,
+        decision: 14,
+        actions: [
+            ["SB", "posts", 0.5], ["BB", "posts", 1], ["SB", "calls", 0.5], ["BB", "checks"],
+            "flop", ["BB", "checks"], ["SB", "bets", 1], ["BB", "calls", 1],
+            "turn", ["BB", "checks"], ["SB", "checks"],
+            "river", ["BB", "checks"], ["SB", "bets", 2], ["BB", "calls", 2],
         ]
     },
 ];
